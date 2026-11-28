@@ -1,0 +1,23 @@
+# mac junk
+.DS_Store
+
+# the built game and save file
+ascii3d
+crimson_wood.sav
+
+# old backups and test images
+ascii3d_before_*.cpp
+ascii_test_input.png
+portrait_test.png
+
+# big .wav loops that already have .ogg versions (the game loads the .ogg)
+sounds/boss_music_loop.wav
+sounds/drips_loops.wav
+sounds/forest_day_loop.wav
+sounds/forest_night_loop.wav
+sounds/rain_heavy_loop.wav
+sounds/rain_loop.wav
+sounds/title_music_loop.wav
+
+# portfolio gifs and videos (large; delete this line to include them)
+portfolio/
