@@ -4,7 +4,7 @@ An ASCII-rendered 3D action RPG made in C++ with raylib. A knight of a fallen or
 
 ## Play
 
-**Windows:** download or clone this folder and double-click `ascii3d.exe`. Keep it next to the `.glb` files and the `sounds` folder.
+**Windows:** download or clone this folder and double-click `ascii3d.exe`. Keep it next to the `models` and `sounds` folders.
 
 **Mac:** install raylib (`brew install raylib`), then from this folder:
 

@@ -13,13 +13,12 @@ clang++ -std=c++17 -O2 ascii3d.cpp -o ascii3d $(pkg-config --cflags --libs rayli
 # fresh bundle
 
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/sounds"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/sounds" "$app/Contents/Resources/models"
 cp ascii3d "$app/Contents/MacOS/CrimsonWood"
 
 # models and textures
 
-cp *.glb "$app/Contents/Resources/"
-cp knight_basecolor.png "$app/Contents/Resources/" 2>/dev/null || true
+cp models/* "$app/Contents/Resources/models/"
 
 # sounds, skipping a .wav when a smaller .ogg of it exists
 

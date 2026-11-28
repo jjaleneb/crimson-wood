@@ -1,7 +1,7 @@
 // moody night forest drawn as ascii, raylib + c++
 // WASD move, SHIFT run, SPACE/click attack combo, F/right-click block (parry by raising it just in time), Q dodge, R/3 drink,
 // X ash of war, C cast, V switch spell, Z/middle-click lock on (wheel switches), I/TAB inventory, R to get back up
-// needs knight.glb, tree_cypress.glb, tree_leafy.glb, tree_dead.glb, rock.glb, bush.glb, grass.glb in the same folder
+// needs the models folder (knight.glb, trees, props, buildings, animals) and the sounds folder next to the program
 // build (mac): clang++ -std=c++17 ascii3d.cpp -o ascii3d $(pkg-config --cflags --libs raylib)
 // build (windows, raylib w64devkit): g++ ascii3d.cpp -o ascii3d.exe -lraylib -lopengl32 -lgdi32 -lwinmm
 
@@ -2515,12 +2515,13 @@ int main() {
     InitWindow(screenW, screenH, "Crimson Wood");
 
     // find the game files: inside a .app they sit in Contents/Resources, otherwise next to the program
+    // (the blender models live in the models folder, the sounds in the sounds folder)
 
     {
         const char* appDir = GetApplicationDirectory();
 
-        if (FileExists(TextFormat("%s../Resources/knight.glb", appDir))) ChangeDirectory(TextFormat("%s../Resources", appDir));
-        else if (FileExists(TextFormat("%sknight.glb", appDir))) ChangeDirectory(appDir);
+        if (FileExists(TextFormat("%s../Resources/models/knight.glb", appDir))) ChangeDirectory(TextFormat("%s../Resources", appDir));
+        else if (FileExists(TextFormat("%smodels/knight.glb", appDir))) ChangeDirectory(appDir);
     }
 
     SetTargetFPS(60);
@@ -2804,10 +2805,10 @@ int main() {
 
     // environment models from blender
 
-    Model treeModels[3] = {LoadModel("tree_cypress.glb"), LoadModel("tree_leafy.glb"), LoadModel("tree_dead.glb")};
-    Model propModels[propKinds] = {LoadModel("rock.glb"), LoadModel("bush.glb"), LoadModel("grass.glb"), LoadModel("flowers.glb"),
-                                   LoadModel("fern.glb"), LoadModel("mushrooms.glb"), LoadModel("grass_tall.glb")};
-    Model itemModels[2] = {LoadModel("flask.glb"), LoadModel("ember.glb")};
+    Model treeModels[3] = {LoadModel("models/tree_cypress.glb"), LoadModel("models/tree_leafy.glb"), LoadModel("models/tree_dead.glb")};
+    Model propModels[propKinds] = {LoadModel("models/rock.glb"), LoadModel("models/bush.glb"), LoadModel("models/grass.glb"), LoadModel("models/flowers.glb"),
+                                   LoadModel("models/fern.glb"), LoadModel("models/mushrooms.glb"), LoadModel("models/grass_tall.glb")};
+    Model itemModels[2] = {LoadModel("models/flask.glb"), LoadModel("models/ember.glb")};
     int groundModeLoc = GetShaderLocation(lit, "groundMode");
     int emissiveLoc = GetShaderLocation(lit, "emissive");
     int selfLitLoc = GetShaderLocation(lit, "selfLit");
@@ -2829,7 +2830,7 @@ int main() {
     // knight animations
 
     Clips clips;
-    clips.anims = LoadModelAnimations("knight.glb", &clips.count);
+    clips.anims = LoadModelAnimations("models/knight.glb", &clips.count);
 
     struct Named {
         const char* name;
@@ -2870,7 +2871,7 @@ int main() {
     // horse animations
 
     HorseClips hclips;
-    hclips.anims = LoadModelAnimations("horse.glb", &hclips.count);
+    hclips.anims = LoadModelAnimations("models/horse.glb", &hclips.count);
 
     Named horseWanted[] = {{"HorseIdle", &hclips.idle}, {"HorseWalk", &hclips.walk}, {"HorseGallop", &hclips.gallop},
                            {"HorseGraze", &hclips.graze}, {"HorseBuck", &hclips.buck}};
@@ -3336,7 +3337,7 @@ int main() {
     // the chapel comes in pieces so each can get its own material, and the front can be hidden from inside
 
     enum { CH_SHELL, CH_FACADE, CH_WOOD, CH_IRON, CH_CLOTH, CH_ROOF, CH_GLASS, CH_PARTS };
-    const char* chapelFiles[CH_PARTS] = {"chapel_shell.glb", "chapel_facade.glb", "chapel_wood.glb", "chapel_iron.glb", "chapel_cloth.glb", "chapel_roof.glb", "chapel_glass.glb"};
+    const char* chapelFiles[CH_PARTS] = {"models/chapel_shell.glb", "models/chapel_facade.glb", "models/chapel_wood.glb", "models/chapel_iron.glb", "models/chapel_cloth.glb", "models/chapel_roof.glb", "models/chapel_glass.glb"};
     Model chapelParts[CH_PARTS];
 
     for (int i = 0; i < CH_PARTS; i++) {
@@ -3363,9 +3364,9 @@ int main() {
         SetShaderValueV(lit, shaftsLoc, shaftsV, SHADER_UNIFORM_VEC4, 4);
     }
 
-    Model circleModel = LoadModel("stone_circle.glb");
-    Model chestBase = LoadModel("chest_base.glb");
-    Model chestLid = LoadModel("chest_lid.glb");
+    Model circleModel = LoadModel("models/stone_circle.glb");
+    Model chestBase = LoadModel("models/chest_base.glb");
+    Model chestLid = LoadModel("models/chest_lid.glb");
     useShader(circleModel, lit);
     useShader(chestBase, lit);
     useShader(chestLid, lit);
@@ -3456,7 +3457,7 @@ int main() {
     const int riderIdx = enemyCount - 1;
 
     Fighter player;
-    player.model = LoadModel("knight.glb");
+    player.model = LoadModel("models/knight.glb");
     player.isPlayer = true;
     player.tint = WHITE;
     useShader(player.model, lit);
@@ -3555,7 +3556,7 @@ int main() {
 
     // the buildings' models
 
-    const char* structFiles[ST_KINDS] = {"hut.glb", "cabin.glb", "ruin_house.glb", "ruin_tower.glb", "well.glb"};
+    const char* structFiles[ST_KINDS] = {"models/hut.glb", "models/cabin.glb", "models/ruin_house.glb", "models/ruin_tower.glb", "models/well.glb"};
     Model structModels[ST_KINDS];
 
     for (int i = 0; i < ST_KINDS; i++) {
@@ -3565,8 +3566,8 @@ int main() {
 
     // huts and cabins have their roofs apart, so they can lift off while you're inside
 
-    Model hutRoof = LoadModel("hut_roof.glb");
-    Model cabinRoof = LoadModel("cabin_roof.glb");
+    Model hutRoof = LoadModel("models/hut_roof.glb");
+    Model cabinRoof = LoadModel("models/cabin_roof.glb");
     useShader(hutRoof, lit);
     useShader(cabinRoof, lit);
 
@@ -3625,11 +3626,11 @@ int main() {
     };
 
     std::vector<Critter> critters;
-    Model deerModel = LoadModel("deer.glb");
-    Model deerLeg = LoadModel("deer_leg.glb");
-    Model rabbitModel = LoadModel("rabbit.glb");
-    Model crowModel = LoadModel("crow.glb");
-    Model crowWing = LoadModel("crow_wing.glb");
+    Model deerModel = LoadModel("models/deer.glb");
+    Model deerLeg = LoadModel("models/deer_leg.glb");
+    Model rabbitModel = LoadModel("models/rabbit.glb");
+    Model crowModel = LoadModel("models/crow.glb");
+    Model crowWing = LoadModel("models/crow_wing.glb");
 
     for (Model* m : {&deerModel, &deerLeg, &rabbitModel, &crowModel, &crowWing}) useShader(*m, lit);
 
@@ -3764,7 +3765,7 @@ int main() {
     const char* horseNames[horseCount] = {"Bramble", "Cinder", "Ash", "Mire", "Thistle", "black steed"};
 
     for (int i = 0; i < horseCount; i++) {
-        horses[i].model = i == 0 ? LoadModel("horse.glb") : cloneModel(horses[0].model);
+        horses[i].model = i == 0 ? LoadModel("models/horse.glb") : cloneModel(horses[0].model);
         horses[i].tint = coats[i];
         useShader(horses[i].model, lit);
     }
